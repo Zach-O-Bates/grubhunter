@@ -1,9 +1,17 @@
-import { updateWishlist } from "@/mongoose/locations/services";
+import { removeFromWishlist, updateWishlist } from "@/mongoose/locations/services";
+import { authGuard } from "@/middleware/auth-guard";
 
 export const mutationResolvers = {
-  addWishlist: async (_: any, { user_id, location_id }: any) =>
-    await updateWishlist({ id: location_id, userId: user_id }),
+  addWishlist: async (_: any, params: any, context: any) => {
+    const user_id = authGuard(context);
+    
 
-  removeWishlist: async (_: any, { user_id, location_id }: any) =>
-    await updateWishlist({ id: location_id, userId: user_id }),
+    return updateWishlist(user_id, params.location_id);
+  },
+
+  removeWishlist: async (_: any, params: any, context: any) => {
+    const user_id = authGuard(context);
+
+    return removeFromWishlist(user_id, params.location_id);
+  },
 };

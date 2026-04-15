@@ -1,0 +1,25 @@
+.button {
+    height: 35px;
+    border-radius: 6px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  
+  .blue {
+    background-color: #0070f3;
+    color: white;
+  }
+  
+  .outline {
+    background-color: white;
+    border: 1px solid #0070f3;
+    color: #0070f3;
+  }
+  
+  .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }

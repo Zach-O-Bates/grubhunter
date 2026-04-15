@@ -7,7 +7,10 @@ const locationSchema = new mongoose.Schema({
   cuisine: String,
   grade: String,
   name: String,
-  on_wishlist: [String],
+  on_wishlist: {
+   type: [String],
+   default: [],
+  },
   location_id: String ,
 });
 export type LocationType = mongoose.InferSchemaType<typeof locationSchema>;

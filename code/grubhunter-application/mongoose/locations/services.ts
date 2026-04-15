@@ -1,6 +1,7 @@
 import { Location } from "./model";
 import { LocationByIdParams, WishlistParams } from "./custom";
 
+
 export async function findAllLocations() {
   return await Location.find();
 }
@@ -10,19 +11,31 @@ export const getLocationById = ({ id }: LocationByIdParams) => {
   };
   
   export const getWishlist = ({ userId }: WishlistParams) => {
-    return Location.find({ on_wishlist: userId });
+    const data = Location.find({ on_wishlist: userId }).lean();
+    return data;
   };
 
-  export async function updateWishlist({id,userId,}: {id: string;userId: string;}) {
-    const location = await Location.findOne({ location_id: id });
+  export const updateWishlist = async (
+    user_id: string,
+    location_id: string
+  ) => {
+
+const result = await Location.findOneAndUpdate(
+  { location_id: location_id },
+  { $addToSet: { on_wishlist: user_id } },
+  { new: true }
+);
   
-    if (!location) return null;
-    const index = location.on_wishlist.indexOf(userId);
-    if (index === -1) {
-      location.on_wishlist.push(userId);
-    } else {
-      location.on_wishlist.splice(index, 1);
-    }
-    await location.save();
-    return location;
-  }
+    return result;
+  };
+  
+  export const removeFromWishlist = async (
+    user_id: string,
+    location_id: string
+  ) => {
+    return await Location.findOneAndUpdate(
+      { location_id: location_id },
+      { $pull: { on_wishlist: user_id } },
+      { new: true }
+    );
+  };
